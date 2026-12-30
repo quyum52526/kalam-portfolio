@@ -12,16 +12,8 @@ function isGap(value: string | string[]) {
 }
 
 function DetailFieldRow({ field }: { field: DetailField }) {
-  if (isGap(field.value)) {
-    return (
-      <div className="border-t border-border py-3 first:border-t-0 first:pt-0">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted">
-          {field.label}
-        </p>
-        <p className="mt-1 text-sm italic text-muted">To be added</p>
-      </div>
-    );
-  }
+  // Fields with no real value yet are hidden from visitors.
+  if (isGap(field.value)) return null;
 
   const value = field.value as string | string[];
 

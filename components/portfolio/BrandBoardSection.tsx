@@ -111,18 +111,14 @@ function LogoThumb({
   src: string | null;
   label: string;
 }) {
+  // Marks that were never supplied are hidden from visitors.
+  if (!src) return null;
   return (
     <div className="flex flex-col items-center gap-1">
-      {src ? (
-        <div className={cn(LOGO_THUMB_SIZE, "flex items-center justify-center rounded-md bg-white/5 p-1.5")}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- local public/ asset with a space in its folder name; next/image adds no benefit here */}
-          <img src={src} alt={label} className="h-full w-full object-contain" />
-        </div>
-      ) : (
-        <div className={cn(LOGO_THUMB_SIZE, "flex items-center justify-center rounded-md border border-dashed border-border-strong")}>
-          <span className="text-[8px] italic text-muted">To be added</span>
-        </div>
-      )}
+      <div className={cn(LOGO_THUMB_SIZE, "flex items-center justify-center rounded-md bg-white/5 p-1.5")}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- local public/ asset with a space in its folder name; next/image adds no benefit here */}
+        <img src={src} alt={label} className="h-full w-full object-contain" />
+      </div>
       <p className={SECTION_LABEL_CLASS}>{label}</p>
     </div>
   );
@@ -137,6 +133,11 @@ export function BrandBoardSection({
 }) {
   const heroBg = board.heroBg ?? darkestOf(board.palette);
   const heroText = readableOn(heroBg);
+  // With neither mark supplied, the palette takes the full row.
+  const logoOptions =
+    board.logoOptions && (board.logoOptions.icon || board.logoOptions.alternateLockup)
+      ? board.logoOptions
+      : null;
 
   return (
     <div className="text-xs">
@@ -205,8 +206,8 @@ export function BrandBoardSection({
           business card), so the palette strip takes the full row instead of sharing it.
           Single column below md: a 45/55 split on a 375px screen is too cramped for the
           rotated-hex palette strip and the two logo thumbnails to stay legible. */}
-      <div className={cn("grid grid-cols-1 border-t border-border", board.logoOptions && "md:grid-cols-[45%_55%]")}>
-        {board.logoOptions && (
+      <div className={cn("grid grid-cols-1 border-t border-border", logoOptions && "md:grid-cols-[45%_55%]")}>
+        {logoOptions && (
           <div
             className={cn(
               "flex flex-col items-center justify-center gap-1.5 border-b border-border bg-navy-950 md:border-b-0 md:border-r",
@@ -215,8 +216,8 @@ export function BrandBoardSection({
           >
             <p className={SECTION_LABEL_CLASS}>Logo Options</p>
             <div className="flex items-center gap-3">
-              <LogoThumb src={board.logoOptions.icon} label="Icon" />
-              <LogoThumb src={board.logoOptions.alternateLockup} label="Alternate" />
+              <LogoThumb src={logoOptions.icon} label="Icon" />
+              <LogoThumb src={logoOptions.alternateLockup} label="Alternate" />
             </div>
           </div>
         )}
