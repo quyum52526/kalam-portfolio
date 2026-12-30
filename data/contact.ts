@@ -16,7 +16,7 @@ export interface ContactChannel {
   id: string;
   /** Visible label, e.g. "Email" or "WhatsApp". */
   label: string;
-  /** Visible display text, e.g. "info@kalamcreative.com" or "+880 1962-434901". */
+  /** Visible display text, e.g. "quyum52526@gmail.com" or "+880 1962-434901". */
   value: string;
   href: string;
   icon: ContactIcon;
@@ -28,14 +28,6 @@ export interface ContactChannel {
 export const emailPrimary: ContactChannel = {
   id: "email-primary",
   label: "Email",
-  value: "info@kalamcreative.com",
-  href: "mailto:info@kalamcreative.com",
-  icon: Mail,
-};
-
-export const emailSecondary: ContactChannel = {
-  id: "email-secondary",
-  label: "Email (secondary)",
   value: "quyum52526@gmail.com",
   href: "mailto:quyum52526@gmail.com",
   icon: Mail,
@@ -52,8 +44,8 @@ export const whatsapp: ContactChannel = {
 export const website: ContactChannel = {
   id: "website",
   label: "Website",
-  value: "kalamcreative.com",
-  href: "https://kalamcreative.com",
+  value: "kalam-portfolio-phi.vercel.app",
+  href: "https://kalam-portfolio-phi.vercel.app/",
   icon: Globe,
 };
 
@@ -89,7 +81,6 @@ export const upwork: ContactChannel = {
 /** Primary contact methods, in display order. */
 export const primaryContactChannels: ContactChannel[] = [
   emailPrimary,
-  emailSecondary,
   whatsapp,
   website,
 ];

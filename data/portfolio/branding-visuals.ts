@@ -295,7 +295,7 @@ export const brandingVisualsPage: PortfolioPage = {
             logoOptions: {
               // Only one logo file was supplied for this brand — the full lockup already used
               // as the hero image. No second full lockup and no separate icon-only mark exist,
-              // so both slots stay a real GAP (rendered as "To be added" placeholders) rather
+              // so both slots stay a real GAP (hidden on the board) rather
               // than reusing the hero's wordmark-bearing file under either label.
               alternateLockup: null,
               icon: null,
