@@ -52,7 +52,7 @@ export default function Footer() {
                 className="h-20 w-auto object-contain"
               />
             </Link>
-            <p className="mt-4 text-sm text-muted">GAP: confirm tagline</p>
+            <p className="mt-4 text-sm text-muted">Motion Designer &amp; Creative Developer</p>
             <SocialIcons className="mt-5" />
           </div>
 

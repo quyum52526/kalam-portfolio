@@ -77,7 +77,7 @@ function validate(fields: BriefFields): BriefErrors {
  *  entirely when that field is empty. */
 function buildBriefMessage(fields: BriefFields): string {
   const lines = [
-    "New project brief from kalamcreative.com",
+    "New project brief from your portfolio site",
     "",
     `Name: ${fields.name}`,
     `Email: ${fields.email}`,
